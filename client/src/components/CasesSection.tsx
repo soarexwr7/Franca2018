@@ -3,7 +3,7 @@ import { useLocation } from 'wouter';
 
 /**
  * Cases Section - MangoTech
- * Showcase of case studies with navigation to detail pages
+ * Showcase of case studies with company logos
  * Design: Glassmorphism cards with gradient accents
  */
 
@@ -15,6 +15,7 @@ const cases = [
     challenge: 'Processos manuais causavam atrasos e erros nas entregas',
     solution: 'Implementamos sistema de rastreamento em tempo real com automação de processos',
     result: 'Redução de 45% no tempo de entrega e 98% de precisão operacional',
+    logo: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663521677179/H9gBymbNopQGh7QmfeXrWW/swiftlog-logo-3NiaRVbbiE4fSdVpjFg8Nd.webp',
     image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663521677179/H9gBymbNopQGh7QmfeXrWW/mangotech-cases-bg-h7dWgjh8rMtJJLk9SfdQWh.webp',
   },
   {
@@ -24,6 +25,7 @@ const cases = [
     challenge: 'Infraestrutura legada comprometia segurança e performance',
     solution: 'Migração completa para cloud com arquitetura de alta disponibilidade',
     result: 'Aumento de 300% em capacidade de processamento com segurança nível enterprise',
+    logo: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663521677179/H9gBymbNopQGh7QmfeXrWW/vanguarda-logo-4dki23QquGMS85RBNBUGSJ.webp',
     image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663521677179/H9gBymbNopQGh7QmfeXrWW/mangotech-services-bg-J98D6i6Gt8eeuWay3DgLAb.webp',
   },
   {
@@ -33,6 +35,7 @@ const cases = [
     challenge: 'Necessidade de integração entre múltiplos sistemas de vendas',
     solution: 'Desenvolvemos plataforma unificada com API robusta e dashboard em tempo real',
     result: '85% redução em tempo de sincronização de dados e melhor experiência do cliente',
+    logo: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663521677179/H9gBymbNopQGh7QmfeXrWW/techretail-logo-YBCdY2oVVHgVPfhoYcSZ7P.webp',
     image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663521677179/H9gBymbNopQGh7QmfeXrWW/mangotech-calculator-bg-RkzscJqnzYcWLXvEy83QV.webp',
   },
 ];
@@ -69,14 +72,23 @@ export default function CasesSection() {
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4">
-                  <h3 className="text-2xl font-bold text-foreground">{caseItem.company}</h3>
-                  <p className="text-sm text-foreground/80">{caseItem.industry}</p>
-                </div>
               </div>
 
               {/* Content */}
               <div className="p-6 space-y-4">
+                {/* Logo and Company Info */}
+                <div className="flex items-center gap-4">
+                  <img
+                    src={caseItem.logo}
+                    alt={caseItem.company}
+                    className="w-16 h-16 object-contain"
+                  />
+                  <div>
+                    <h3 className="text-xl font-bold text-foreground">{caseItem.company}</h3>
+                    <p className="text-sm text-foreground/80">{caseItem.industry}</p>
+                  </div>
+                </div>
+
                 {/* Challenge */}
                 <div>
                   <p className="text-xs font-semibold text-primary uppercase tracking-wide mb-1">

@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import ServicesGrid from '@/components/ServicesGrid';
 import BudgetCalculator from '@/components/BudgetCalculator';
+import TechStack from '@/components/TechStack';
 import CasesSection from '@/components/CasesSection';
 import MangoAIChatbot from '@/components/MangoAIChatbot';
 import Footer from '@/components/Footer';
@@ -28,6 +29,9 @@ export default function Home() {
 
         {/* Budget Calculator */}
         <BudgetCalculator />
+
+        {/* Tech Stack */}
+        <TechStack />
 
         {/* Cases Section */}
         <CasesSection />
