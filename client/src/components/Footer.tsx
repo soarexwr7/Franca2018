@@ -56,7 +56,7 @@ export default function Footer() {
                 className="flex items-center gap-2 text-foreground/70 hover:text-primary transition-colors"
               >
                 <Mail size={16} />
-                <span>E-mail</span>
+                <span>mangotechcontact@gmail.com</span>
               </a>
               <div className="flex items-start gap-2">
                 <MapPin size={16} className="mt-0.5 flex-shrink-0" />

@@ -39,9 +39,9 @@ export default function HeroSection() {
         {/* Content - Centered */}
         <div className="container relative z-10 text-center">
           <div className="max-w-4xl mx-auto space-y-8 fade-in-up">
-            {/* Brand Name */}
+            {/* Brand Name with Shine Effect */}
             <div>
-              <h1 className="text-5xl md:text-7xl font-bold gradient-text mb-4">
+              <h1 className="text-5xl md:text-7xl font-bold gradient-text shine-effect inline-block px-4 py-2">
                 Mango Tech
               </h1>
             </div>
