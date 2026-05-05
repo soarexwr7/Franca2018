@@ -3,8 +3,8 @@ import { Menu, X } from 'lucide-react';
 
 /**
  * Header Component - MangoTech
- * Navigation bar with logo and menu items
- * Design: Minimalist Corporate - Clean layout with blue primary color
+ * Navigation bar with glassmorphism effect
+ * Design: Dark theme with orange accent
  */
 
 export default function Header() {
@@ -18,14 +18,14 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm border-b border-border">
+    <header className="sticky top-0 z-50 glass-card border-b border-border">
       <div className="container flex items-center justify-between h-20">
         {/* Logo */}
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-lg">M</span>
+          <div className="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
+            <span className="text-white font-bold text-lg">M</span>
           </div>
-          <span className="font-bold text-xl text-primary hidden sm:inline">MangoTech</span>
+          <span className="font-bold text-xl gradient-text hidden sm:inline">MangoTech</span>
         </div>
 
         {/* Desktop Menu */}
@@ -52,7 +52,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <nav className="md:hidden border-t border-border bg-white">
+        <nav className="md:hidden border-t border-border bg-background/80 backdrop-blur-md">
           <div className="container py-4 flex flex-col gap-3">
             {menuItems.map((item) => (
               <a

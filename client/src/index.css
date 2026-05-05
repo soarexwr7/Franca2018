@@ -43,73 +43,40 @@
 }
 
 :root {
-  /* MangoTech Color Palette */
-  --primary: #1A3A52; /* Deep Blue */
+  /* MangoTech Modern Dark Theme */
+  --primary: #FF8C00; /* Vibrant Orange */
   --primary-foreground: #FFFFFF;
-  --accent: #FF6B35; /* Vibrant Orange */
+  --accent: #FF4D4D; /* Coral Red */
   --accent-foreground: #FFFFFF;
-  --sidebar-primary: #1A3A52;
+  --sidebar-primary: #FF8C00;
   --sidebar-primary-foreground: #FFFFFF;
-  --chart-1: #FF6B35;
-  --chart-2: #1A3A52;
-  --chart-3: #2D5A7B;
-  --chart-4: #4A7BA7;
-  --chart-5: #6BA3D3;
-  --radius: 0.65rem;
-  --background: oklch(1 0 0); /* White */
-  --foreground: oklch(0.15 0.02 260); /* Deep Blue-Gray */
-  --card: oklch(0.98 0.001 286.375); /* Off-white */
-  --card-foreground: oklch(0.15 0.02 260);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.02 260);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.92 0.002 260); /* Light Gray */
-  --muted-foreground: oklch(0.55 0.015 260);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: #FF6B35;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.15 0.02 260);
-  --sidebar-accent: #FF6B35;
+  --chart-1: #FF8C00;
+  --chart-2: #FF4D4D;
+  --chart-3: #FF6B35;
+  --chart-4: #FF9F43;
+  --chart-5: #FFB84D;
+  --radius: 0.75rem;
+  --background: #0B0E14; /* Dark Blue-Black */
+  --foreground: #E8EAED; /* Light Gray */
+  --card: rgba(255, 255, 255, 0.05); /* Glassmorphism */
+  --card-foreground: #E8EAED;
+  --popover: rgba(255, 255, 255, 0.08);
+  --popover-foreground: #E8EAED;
+  --secondary: rgba(255, 140, 0, 0.1);
+  --secondary-foreground: #FF8C00;
+  --muted: rgba(255, 255, 255, 0.1);
+  --muted-foreground: #A0A3A8;
+  --destructive: #FF4D4D;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #FF8C00;
+  --sidebar: rgba(255, 255, 255, 0.05);
+  --sidebar-foreground: #E8EAED;
+  --sidebar-accent: #FF8C00;
   --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: #FF6B35;
-}
-
-.dark {
-  --primary: #2D5A7B;
-  --primary-foreground: #FFFFFF;
-  --background: oklch(0.15 0.02 260);
-  --foreground: oklch(0.92 0.002 260);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.92 0.002 260);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.92 0.002 260);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: #FF6B35;
-  --accent-foreground: #FFFFFF;
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: #FF6B35;
-  --chart-1: #FF6B35;
-  --chart-2: #4A7BA7;
-  --chart-3: #2D5A7B;
-  --chart-4: #1A3A52;
-  --chart-5: #0F1F2E;
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.92 0.002 260);
-  --sidebar-accent: #FF6B35;
-  --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: #FF6B35;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #FF8C00;
 }
 
 @layer base {
@@ -151,24 +118,11 @@
 }
 
 @layer components {
-  /**
-   * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
-   */
   .container {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
+    padding-left: 1rem;
     padding-right: 1rem;
   }
 
@@ -179,49 +133,93 @@
 
   @media (min-width: 640px) {
     .container {
-      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-left: 1.5rem;
       padding-right: 1.5rem;
     }
   }
 
   @media (min-width: 1024px) {
     .container {
-      padding-left: 2rem; /* 32px - desktop padding */
+      padding-left: 2rem;
       padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
+      max-width: 1280px;
     }
   }
   
-  /* MangoTech Custom Components */
+  /* MangoTech Modern Components */
   .btn-primary {
-    @apply px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold transition-all duration-300 hover:shadow-lg;
+    @apply px-6 py-3 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-primary/50;
   }
   
   .btn-primary:hover {
-    opacity: 0.9;
+    transform: translateY(-2px);
   }
   
   .btn-secondary {
-    @apply px-6 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-primary-foreground transition-all duration-300;
+    @apply px-6 py-3 border-2 border-primary text-primary rounded-xl font-semibold transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
   }
   
   .btn-accent {
-    @apply px-6 py-3 bg-accent text-accent-foreground rounded-lg font-semibold transition-all duration-300 hover:shadow-lg;
+    @apply px-6 py-3 bg-gradient-to-r from-accent to-primary text-accent-foreground rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-accent/50;
   }
   
   .btn-accent:hover {
-    opacity: 0.9;
+    transform: translateY(-2px);
   }
   
-  .section-divider {
-    @apply w-full h-px bg-gradient-to-r from-transparent via-border to-transparent;
+  /* Glassmorphism Card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+  }
+  
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 140, 0, 0.3);
+    box-shadow: 0 8px 32px rgba(255, 140, 0, 0.1);
   }
   
   .card-hover {
-    @apply transition-all duration-300 hover:shadow-xl;
+    @apply transition-all duration-300;
   }
   
   .card-hover:hover {
     transform: scale(1.05);
+  }
+  
+  /* Fade-in Up Animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  /* Premium Form Input */
+  .premium-input {
+    @apply bg-transparent border-b-2 border-muted text-foreground placeholder-muted-foreground transition-all duration-300;
+  }
+  
+  .premium-input:focus {
+    @apply outline-none border-b-primary;
+    box-shadow: 0 2px 0 rgba(255, 140, 0, 0.5);
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    background: linear-gradient(135deg, #FF8C00 0%, #FF4D4D 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 }

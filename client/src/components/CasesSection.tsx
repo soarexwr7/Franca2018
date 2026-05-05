@@ -1,14 +1,15 @@
 import { ArrowRight } from 'lucide-react';
+import { useLocation } from 'wouter';
 
 /**
  * Cases Section - MangoTech
- * Showcase of fictional case studies
- * Design: Cards with hover effects and accent colors
+ * Showcase of case studies with navigation to detail pages
+ * Design: Glassmorphism cards with gradient accents
  */
 
 const cases = [
   {
-    id: 1,
+    id: 'swiftlog',
     company: 'SwiftLog',
     industry: 'Logística',
     challenge: 'Processos manuais causavam atrasos e erros nas entregas',
@@ -17,7 +18,7 @@ const cases = [
     image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663521677179/H9gBymbNopQGh7QmfeXrWW/mangotech-cases-bg-h7dWgjh8rMtJJLk9SfdQWh.webp',
   },
   {
-    id: 2,
+    id: 'vanguarda',
     company: 'Vanguarda',
     industry: 'Financeiro',
     challenge: 'Infraestrutura legada comprometia segurança e performance',
@@ -26,7 +27,7 @@ const cases = [
     image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663521677179/H9gBymbNopQGh7QmfeXrWW/mangotech-services-bg-J98D6i6Gt8eeuWay3DgLAb.webp',
   },
   {
-    id: 3,
+    id: 'techretail',
     company: 'TechRetail',
     industry: 'Varejo',
     challenge: 'Necessidade de integração entre múltiplos sistemas de vendas',
@@ -37,13 +38,15 @@ const cases = [
 ];
 
 export default function CasesSection() {
+  const [, navigate] = useLocation();
+
   return (
-    <section id="cases" className="py-20 bg-muted/30">
+    <section id="cases" className="py-20 bg-background">
       <div className="container">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
-            Estudos de Caso
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+            Estudos de <span className="gradient-text">Caso</span>
           </h2>
           <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
             Conheça como transformamos empresas através de soluções tecnológicas inovadoras
@@ -52,22 +55,23 @@ export default function CasesSection() {
 
         {/* Cases Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {cases.map((caseItem) => (
+          {cases.map((caseItem, index) => (
             <div
               key={caseItem.id}
-              className="card-hover bg-white rounded-xl overflow-hidden border border-border shadow-sm hover:shadow-xl"
+              className="glass-card card-hover overflow-hidden border-border fade-in-up"
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
               {/* Image */}
               <div className="relative h-48 overflow-hidden bg-muted">
                 <img
                   src={caseItem.image}
                   alt={caseItem.company}
-                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">
-                  <h3 className="text-2xl font-bold text-white">{caseItem.company}</h3>
-                  <p className="text-sm text-white/80">{caseItem.industry}</p>
+                  <h3 className="text-2xl font-bold text-foreground">{caseItem.company}</h3>
+                  <p className="text-sm text-foreground/80">{caseItem.industry}</p>
                 </div>
               </div>
 
@@ -75,7 +79,7 @@ export default function CasesSection() {
               <div className="p-6 space-y-4">
                 {/* Challenge */}
                 <div>
-                  <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-1">
+                  <p className="text-xs font-semibold text-primary uppercase tracking-wide mb-1">
                     Desafio
                   </p>
                   <p className="text-sm text-foreground/80">{caseItem.challenge}</p>
@@ -83,22 +87,25 @@ export default function CasesSection() {
 
                 {/* Solution */}
                 <div>
-                  <p className="text-xs font-semibold text-primary uppercase tracking-wide mb-1">
+                  <p className="text-xs font-semibold gradient-text uppercase tracking-wide mb-1">
                     Solução
                   </p>
                   <p className="text-sm text-foreground/80">{caseItem.solution}</p>
                 </div>
 
                 {/* Result */}
-                <div className="bg-accent/10 rounded-lg p-4">
-                  <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-1">
+                <div className="glass-card p-4 border-primary/50">
+                  <p className="text-xs font-semibold text-primary uppercase tracking-wide mb-1">
                     Resultado
                   </p>
-                  <p className="text-sm font-semibold text-accent">{caseItem.result}</p>
+                  <p className="text-sm font-semibold gradient-text">{caseItem.result}</p>
                 </div>
 
                 {/* CTA */}
-                <button className="w-full flex items-center justify-center gap-2 text-accent hover:text-primary transition-colors font-semibold pt-4 border-t border-border">
+                <button
+                  onClick={() => navigate(`/case/${caseItem.id}`)}
+                  className="w-full flex items-center justify-center gap-2 text-primary hover:text-accent transition-colors font-semibold pt-4 border-t border-border"
+                >
                   Saiba Mais
                   <ArrowRight size={16} />
                 </button>
