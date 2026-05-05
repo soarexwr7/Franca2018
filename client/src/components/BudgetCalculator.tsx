@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Send, Zap } from 'lucide-react';
+import emailjs from '@emailjs/browser';
+import { toast } from 'sonner';
 
 /**
  * Budget Calculator - MangoTech
  * Interactive calculator with value and timeline estimation
+ * Integrated with EmailJS for form submission
  * Design: Modern glassmorphism with smooth animations
  */
 
@@ -27,37 +30,74 @@ const urgencies = [
   { value: 'urgent', label: 'Urgente', multiplier: 1.8 },
 ];
 
+// Initialize EmailJS
+emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '');
+
 export default function BudgetCalculator() {
   const [serviceType, setServiceType] = useState('cloud');
   const [complexity, setComplexity] = useState('simple');
   const [urgency, setUrgency] = useState('standard');
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
+  const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   // Calculate values
   const basePrice = 1500;
   const baseDays = 7;
 
   const serviceMultiplier = services.find(s => s.value === serviceType)?.multiplier || 1;
+  const serviceLabel = services.find(s => s.value === serviceType)?.label || '';
   const complexityMultiplier = complexities.find(c => c.value === complexity)?.multiplier || 1;
+  const complexityLabel = complexities.find(c => c.value === complexity)?.label || '';
   const urgencyMultiplier = urgencies.find(u => u.value === urgency)?.multiplier || 1;
+  const urgencyLabel = urgencies.find(u => u.value === urgency)?.label || '';
 
   const totalPrice = Math.round(basePrice * serviceMultiplier * complexityMultiplier);
   const totalDays = Math.round(baseDays * complexityMultiplier);
   const maxDays = totalDays + 5;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (name && company && whatsapp) {
-      setSubmitted(true);
-      setTimeout(() => {
-        setSubmitted(false);
-        setName('');
-        setCompany('');
-        setWhatsapp('');
-      }, 3000);
+    
+    if (!name || !company || !email || !whatsapp) {
+      toast.error('Por favor, preencha todos os campos');
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      const templateParams = {
+        to_email: import.meta.env.VITE_EMAILJS_TO_EMAIL || 'mangotechcontact@gmail.com',
+        name,
+        company,
+        email,
+        whatsapp,
+        serviceType: serviceLabel,
+        complexity: complexityLabel,
+        urgency: urgencyLabel,
+        totalPrice: `R$ ${totalPrice.toLocaleString('pt-BR')}`,
+        totalDays,
+      };
+
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID || '',
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '',
+        templateParams
+      );
+
+      toast.success('Orçamento enviado com sucesso! Entraremos em contato em breve.');
+      setName('');
+      setCompany('');
+      setEmail('');
+      setWhatsapp('');
+    } catch (error) {
+      console.error('Erro ao enviar email:', error);
+      toast.error('Erro ao enviar orçamento. Tente novamente.');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -81,146 +121,162 @@ export default function BudgetCalculator() {
           </p>
         </div>
 
-        {/* Calculator - Centered */}
-        <div className="max-w-3xl mx-auto fade-in-up">
-          <form onSubmit={handleSubmit} className="space-y-8">
+        {/* Calculator Grid */}
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+          {/* Left: Calculator Controls */}
+          <div className="space-y-8">
             {/* Service Type */}
-            <div className="glass-card p-6 border-border">
-              <label className="block text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
-                <span className="text-xl">🎯</span> Escolha o Serviço
-              </label>
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+            <div className="space-y-4">
+              <label className="text-lg font-semibold text-foreground">Tipo de Serviço</label>
+              <div className="grid grid-cols-2 gap-3">
                 {services.map((service) => (
                   <button
                     key={service.value}
-                    type="button"
                     onClick={() => setServiceType(service.value)}
-                    className={`glass-card p-4 text-center transition-all duration-300 transform hover:scale-105 ${
+                    className={`p-4 rounded-lg border-2 transition-all duration-300 text-center ${
                       serviceType === service.value
-                        ? 'border-primary bg-gradient-to-br from-primary/30 to-accent/30 shadow-lg shadow-primary/20'
+                        ? 'border-primary bg-primary/10'
                         : 'border-border hover:border-primary/50'
                     }`}
                   >
-                    <p className="text-2xl mb-2">{service.icon}</p>
-                    <p className="text-sm font-semibold text-foreground">{service.label}</p>
+                    <div className="text-2xl mb-2">{service.icon}</div>
+                    <div className="font-medium text-sm">{service.label}</div>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Complexity */}
-            <div className="glass-card p-6 border-border">
-              <label className="block text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
-                <span className="text-xl">📊</span> Porte/Complexidade
-              </label>
-              <div className="grid grid-cols-3 gap-3">
-                {complexities.map((comp) => (
-                  <button
-                    key={comp.value}
-                    type="button"
-                    onClick={() => setComplexity(comp.value)}
-                    className={`glass-card p-4 text-center transition-all duration-300 transform hover:scale-105 ${
-                      complexity === comp.value
-                        ? 'border-primary bg-gradient-to-br from-primary/30 to-accent/30 shadow-lg shadow-primary/20'
-                        : 'border-border hover:border-primary/50'
-                    }`}
-                  >
-                    <p className="text-sm font-semibold text-foreground">{comp.label}</p>
-                  </button>
+            <div className="space-y-4">
+              <label className="text-lg font-semibold text-foreground">Complexidade</label>
+              <div className="space-y-2">
+                {complexities.map((c) => (
+                  <label key={c.value} className="flex items-center gap-3 p-3 rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
+                    <input
+                      type="radio"
+                      name="complexity"
+                      value={c.value}
+                      checked={complexity === c.value}
+                      onChange={(e) => setComplexity(e.target.value)}
+                      className="w-4 h-4"
+                    />
+                    <span className="font-medium">{c.label}</span>
+                  </label>
                 ))}
               </div>
             </div>
 
             {/* Urgency */}
-            <div className="glass-card p-6 border-border">
-              <label className="block text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
-                <span className="text-xl">⏱️</span> Prazo Desejado
-              </label>
-              <div className="grid grid-cols-3 gap-3">
-                {urgencies.map((urg) => (
-                  <button
-                    key={urg.value}
-                    type="button"
-                    onClick={() => setUrgency(urg.value)}
-                    className={`glass-card p-4 text-center transition-all duration-300 transform hover:scale-105 ${
-                      urgency === urg.value
-                        ? 'border-primary bg-gradient-to-br from-primary/30 to-accent/30 shadow-lg shadow-primary/20'
-                        : 'border-border hover:border-primary/50'
-                    }`}
-                  >
-                    <p className="text-sm font-semibold text-foreground">{urg.label}</p>
-                  </button>
+            <div className="space-y-4">
+              <label className="text-lg font-semibold text-foreground">Urgência</label>
+              <div className="space-y-2">
+                {urgencies.map((u) => (
+                  <label key={u.value} className="flex items-center gap-3 p-3 rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
+                    <input
+                      type="radio"
+                      name="urgency"
+                      value={u.value}
+                      checked={urgency === u.value}
+                      onChange={(e) => setUrgency(e.target.value)}
+                      className="w-4 h-4"
+                    />
+                    <span className="font-medium">{u.label}</span>
+                  </label>
                 ))}
               </div>
             </div>
+          </div>
 
-            {/* Results */}
-            <div className="glass-card p-8 border-primary/50 bg-gradient-to-br from-primary/10 to-accent/10 shadow-lg shadow-primary/20">
-              <div className="grid grid-cols-2 gap-6">
-                <div className="text-center">
-                  <p className="text-xs text-foreground/70 uppercase tracking-widest mb-2 font-bold">Investimento Estimado</p>
-                  <p className="text-4xl font-bold gradient-text">R$ {totalPrice.toLocaleString()}</p>
-                  <p className="text-xs text-foreground/60 mt-2">Valor base para o projeto</p>
+          {/* Right: Results and Form */}
+          <div className="space-y-8">
+            {/* Results Card */}
+            <div className="glass-card p-8 border-border space-y-6">
+              <h3 className="text-2xl font-bold text-foreground">Estimativa do Projeto</h3>
+              
+              <div className="space-y-4">
+                <div className="flex justify-between items-center pb-4 border-b border-border">
+                  <span className="text-foreground/70">Valor Base:</span>
+                  <span className="text-2xl font-bold gradient-text">R$ {totalPrice.toLocaleString('pt-BR')}</span>
                 </div>
-                <div className="text-center">
-                  <p className="text-xs text-foreground/70 uppercase tracking-widest mb-2 font-bold">Prazo Estimado</p>
-                  <p className="text-4xl font-bold gradient-text">{totalDays}-{maxDays} dias</p>
-                  <p className="text-xs text-foreground/60 mt-2">Tempo de execução</p>
+                
+                <div className="flex justify-between items-center pb-4 border-b border-border">
+                  <span className="text-foreground/70">Prazo Estimado:</span>
+                  <span className="text-2xl font-bold text-primary">{totalDays} - {maxDays} dias</span>
+                </div>
+
+                <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
+                  <p className="text-sm text-foreground/70 mb-2">Configuração:</p>
+                  <ul className="space-y-1 text-sm text-foreground">
+                    <li>• Serviço: <span className="font-semibold">{serviceLabel}</span></li>
+                    <li>• Complexidade: <span className="font-semibold">{complexityLabel}</span></li>
+                    <li>• Urgência: <span className="font-semibold">{urgencyLabel}</span></li>
+                  </ul>
                 </div>
               </div>
             </div>
 
-            {/* Premium Form */}
-            <div className="glass-card p-6 border-border space-y-4">
-              <p className="text-sm font-semibold text-foreground flex items-center gap-2">
-                <span className="text-xl">📋</span> Seus Dados
-              </p>
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Seu Nome"
-                className="premium-input w-full py-3 text-foreground placeholder-foreground/50"
-                required
-              />
-              <input
-                type="text"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                placeholder="Sua Empresa"
-                className="premium-input w-full py-3 text-foreground placeholder-foreground/50"
-                required
-              />
-              <input
-                type="tel"
-                value={whatsapp}
-                onChange={(e) => setWhatsapp(e.target.value)}
-                placeholder="00 00000-0000"
-                className="premium-input w-full py-3 text-foreground placeholder-foreground/50"
-                required
-              />
-            </div>
-
-            {/* Submit Button */}
-            <button
-              type="submit"
-              className="w-full btn-accent flex items-center justify-center gap-2 group text-lg font-semibold py-4 hover:shadow-xl hover:shadow-accent/50"
-            >
-              Enviar Orçamento
-              <Send size={22} className="group-hover:translate-x-1 transition-transform" />
-            </button>
-
-            {submitted && (
-              <div className="glass-card border-primary/50 p-6 text-center bg-gradient-to-r from-primary/20 to-accent/20 animate-in fade-in">
-                <p className="text-lg font-semibold gradient-text">
-                  ✓ Dados enviados com sucesso!
-                </p>
-                <p className="text-foreground/70 mt-2">
-                  Nossa equipe entrará em contato em breve.
-                </p>
+            {/* Contact Form */}
+            <form onSubmit={handleSubmit} className="glass-card p-8 border-border space-y-4">
+              <h3 className="text-xl font-bold text-foreground mb-6">Solicitar Orçamento</h3>
+              
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">Nome</label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Seu nome"
+                  className="w-full premium-input px-4 py-2 bg-input text-foreground placeholder-foreground/50"
+                  required
+                />
               </div>
-            )}
-          </form>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">Empresa</label>
+                <input
+                  type="text"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  placeholder="Nome da empresa"
+                  className="w-full premium-input px-4 py-2 bg-input text-foreground placeholder-foreground/50"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">Email</label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="seu@email.com"
+                  className="w-full premium-input px-4 py-2 bg-input text-foreground placeholder-foreground/50"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">WhatsApp</label>
+                <input
+                  type="tel"
+                  value={whatsapp}
+                  onChange={(e) => setWhatsapp(e.target.value)}
+                  placeholder="(21) 99446-7021"
+                  className="w-full premium-input px-4 py-2 bg-input text-foreground placeholder-foreground/50"
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isLoading ? 'Enviando...' : 'Enviar Orçamento'}
+                <Send size={20} />
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </section>
