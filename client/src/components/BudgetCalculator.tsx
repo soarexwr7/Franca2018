@@ -62,7 +62,7 @@ export default function BudgetCalculator() {
   };
 
   return (
-    <section id="calculator" className="py-20 bg-background relative overflow-hidden">
+    <section id="calculator" className="py-20 section-light relative overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-3xl -z-10" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-accent/10 to-primary/10 rounded-full blur-3xl -z-10" />

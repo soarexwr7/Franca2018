@@ -58,24 +58,24 @@
   --radius: 0.65rem;
   --background: #FFFFFF;
   --foreground: #1a1a1a;
-  --card: #F5F5F5;
+  --card: #FFFFFF;
   --card-foreground: #1a1a1a;
   --popover: #FFFFFF;
   --popover-foreground: #1a1a1a;
-  --secondary: #E8E8E8;
+  --secondary: #F5F5F5;
   --secondary-foreground: #4a4a4a;
-  --muted: #D0D0D0;
+  --muted: #E8E8E8;
   --muted-foreground: #6a6a6a;
   --destructive: #FF4D4D;
   --destructive-foreground: #FFFFFF;
-  --border: #E0E0E0;
-  --input: #F5F5F5;
+  --border: #FFE0D0;
+  --input: #FFFFFF;
   --ring: #FF6B35;
   --sidebar: #FFFFFF;
   --sidebar-foreground: #1a1a1a;
   --sidebar-accent: #FF6B35;
   --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: #E0E0E0;
+  --sidebar-border: #FFE0D0;
   --sidebar-ring: #FF6B35;
 }
 
@@ -208,6 +208,15 @@
   /* Animations */
   .fade-in-up {
     @apply animate-in fade-in slide-in-from-bottom-4 duration-500;
+  }
+
+  /* Alternating Sections - Light Mode */
+  .section-light {
+    @apply bg-white;
+  }
+
+  .section-orange {
+    @apply bg-gradient-to-br from-orange-50 to-orange-100;
   }
 
   @media (min-width: 640px) {

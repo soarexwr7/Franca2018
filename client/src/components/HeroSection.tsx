@@ -14,7 +14,7 @@ export default function HeroSection() {
   const [, navigate] = useLocation();
 
   const handleWhatsApp = () => {
-    const whatsappNumber = '5511999999999';
+    const whatsappNumber = '5521994467021';
     const whatsappMessage = 'Olá! Gostaria de solicitar uma consultoria com a MangoTech.';
     const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
     window.open(whatsappLink, '_blank');
@@ -40,8 +40,8 @@ export default function HeroSection() {
         <div className="container relative z-10 text-center">
           <div className="max-w-4xl mx-auto space-y-8 fade-in-up">
             {/* Brand Name with Shine Effect */}
-            <div>
-              <h1 className="text-5xl md:text-7xl font-bold gradient-text shine-effect inline-block px-4 py-2">
+            <div className="flex justify-center">
+              <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold gradient-text shine-effect whitespace-nowrap">
                 Mango Tech
               </h1>
             </div>

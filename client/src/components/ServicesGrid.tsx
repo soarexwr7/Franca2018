@@ -46,7 +46,7 @@ const services = [
 
 export default function ServicesGrid() {
   return (
-    <section id="services" className="py-20 bg-background">
+    <section id="services" className="py-20 section-orange">
       <div className="container">
         {/* Section Header */}
         <div className="text-center mb-16">

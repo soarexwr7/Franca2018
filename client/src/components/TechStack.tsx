@@ -25,7 +25,7 @@ const technologies = [
 
 export default function TechStack() {
   return (
-    <section id="tech-stack" className="py-20 bg-background">
+    <section id="tech-stack" className="py-20 section-light">
       <div className="container">
         {/* Section Header */}
         <div className="text-center mb-16">
