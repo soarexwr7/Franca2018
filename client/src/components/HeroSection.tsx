@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { useLocation } from 'wouter';
 import ConsultationModal from './ConsultationModal';
 
 /**
@@ -10,6 +11,21 @@ import ConsultationModal from './ConsultationModal';
 
 export default function HeroSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [, navigate] = useLocation();
+
+  const handleWhatsApp = () => {
+    const whatsappNumber = '5511999999999';
+    const whatsappMessage = 'Olá! Gostaria de solicitar uma consultoria com a MangoTech.';
+    const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+    window.open(whatsappLink, '_blank');
+  };
+
+  const handleKnowSolutions = () => {
+    navigate('#services');
+    setTimeout(() => {
+      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  };
 
   return (
     <>
@@ -22,20 +38,20 @@ export default function HeroSection() {
 
         {/* Content - Centered */}
         <div className="container relative z-10 text-center">
-          <div className="max-w-3xl mx-auto space-y-8 fade-in-up">
+          <div className="max-w-4xl mx-auto space-y-8 fade-in-up">
             {/* Brand Name */}
             <div>
-              <h1 className="text-6xl md:text-7xl font-bold gradient-text mb-6">
+              <h1 className="text-5xl md:text-7xl font-bold gradient-text mb-4">
                 Mango Tech
               </h1>
             </div>
 
             {/* Main Heading */}
             <div className="space-y-4">
-              <h2 className="text-5xl md:text-6xl font-bold text-foreground leading-tight">
-                Transformação Digital e <span className="gradient-text">Informatização</span> Corporativa
+              <h2 className="text-4xl md:text-6xl font-bold text-foreground leading-tight">
+                Transformando sua empresa através da <span className="gradient-text">tecnologia</span>
               </h2>
-              <p className="text-lg text-foreground/80 leading-relaxed max-w-2xl mx-auto">
+              <p className="text-lg text-foreground/80 leading-relaxed max-w-3xl mx-auto">
                 Soluções completas em infraestrutura, cloud e automação para modernizar sua empresa.
                 Confiabilidade, segurança e inovação em cada projeto.
               </p>
@@ -44,14 +60,17 @@ export default function HeroSection() {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               <button
-                onClick={() => setIsModalOpen(true)}
+                onClick={handleWhatsApp}
                 className="btn-primary flex items-center justify-center gap-2 group"
               >
                 Solicitar Consultoria
                 <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
               </button>
-              <button className="btn-secondary">
-                Saiba Mais
+              <button
+                onClick={handleKnowSolutions}
+                className="btn-secondary"
+              >
+                Conhecer Soluções
               </button>
             </div>
 

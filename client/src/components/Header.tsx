@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Mail } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 /**
  * Header Component - MangoTech
@@ -13,6 +14,7 @@ export default function Header() {
   const menuItems = [
     { label: 'Início', href: '#home' },
     { label: 'Serviços', href: '#services' },
+    { label: 'Stack', href: '#tech-stack' },
     { label: 'Cases', href: '#cases' },
     { label: 'Orçamento', href: '#calculator' },
   ];
@@ -41,29 +43,52 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors"
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Right Side - Email, Theme Toggle, Mobile Menu */}
+        <div className="flex items-center gap-4">
+          {/* Email */}
+          <a
+            href="mailto:mangotechcontact@gmail.com"
+            className="hidden sm:flex items-center gap-2 text-foreground hover:text-primary transition-colors"
+            title="Enviar email"
+          >
+            <Mail size={20} />
+            <span className="text-sm font-medium hidden lg:inline">mangotechcontact@gmail.com</span>
+          </a>
+
+          {/* Theme Toggle */}
+          <ThemeToggle />
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors"
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <nav className="md:hidden border-t border-border bg-background/80 backdrop-blur-md">
-          <div className="container py-4 flex flex-col gap-3">
+        <nav className="md:hidden border-t border-border bg-card/80 backdrop-blur-md">
+          <div className="container py-4 space-y-3">
             {menuItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="text-foreground hover:text-primary transition-colors duration-300 font-medium py-2"
                 onClick={() => setIsMenuOpen(false)}
+                className="block text-foreground hover:text-primary transition-colors font-medium py-2"
               >
                 {item.label}
               </a>
             ))}
+            <a
+              href="mailto:mangotechcontact@gmail.com"
+              className="flex items-center gap-2 text-foreground hover:text-primary transition-colors font-medium py-2"
+            >
+              <Mail size={18} />
+              mangotechcontact@gmail.com
+            </a>
           </div>
         </nav>
       )}

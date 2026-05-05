@@ -36,7 +36,7 @@ const cases = [
     solution: 'Desenvolvemos plataforma unificada com API robusta e dashboard em tempo real',
     result: '85% redução em tempo de sincronização de dados e melhor experiência do cliente',
     logo: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663521677179/H9gBymbNopQGh7QmfeXrWW/techretail-logo-YBCdY2oVVHgVPfhoYcSZ7P.webp',
-    image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663521677179/H9gBymbNopQGh7QmfeXrWW/mangotech-calculator-bg-RkzscJqnzYcWLXvEy83QV.webp',
+    image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663521677179/H9gBymbNopQGh7QmfeXrWW/techretail-case-image-bYn8JVWMW2VgBUhK8Y44yJ.webp',
   },
 ];
 

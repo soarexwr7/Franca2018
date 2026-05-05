@@ -43,40 +43,71 @@
 }
 
 :root {
-  /* MangoTech Modern Dark Theme */
-  --primary: #FF8C00; /* Vibrant Orange */
+  /* Light Mode - Cinza escuro com laranja-vermelho */
+  --primary: #FF6B35;
   --primary-foreground: #FFFFFF;
-  --accent: #FF4D4D; /* Coral Red */
+  --accent: #FF4D4D;
   --accent-foreground: #FFFFFF;
-  --sidebar-primary: #FF8C00;
+  --sidebar-primary: #FF6B35;
   --sidebar-primary-foreground: #FFFFFF;
-  --chart-1: #FF8C00;
-  --chart-2: #FF4D4D;
-  --chart-3: #FF6B35;
-  --chart-4: #FF9F43;
-  --chart-5: #FFB84D;
-  --radius: 0.75rem;
-  --background: #0B0E14; /* Dark Blue-Black */
-  --foreground: #E8EAED; /* Light Gray */
-  --card: rgba(255, 255, 255, 0.05); /* Glassmorphism */
-  --card-foreground: #E8EAED;
-  --popover: rgba(255, 255, 255, 0.08);
-  --popover-foreground: #E8EAED;
-  --secondary: rgba(255, 140, 0, 0.1);
-  --secondary-foreground: #FF8C00;
-  --muted: rgba(255, 255, 255, 0.1);
-  --muted-foreground: #A0A3A8;
+  --chart-1: #FF6B35;
+  --chart-2: #FF8C00;
+  --chart-3: #FF4D4D;
+  --chart-4: #E63946;
+  --chart-5: #D62828;
+  --radius: 0.65rem;
+  --background: #1a1a1a;
+  --foreground: #FFFFFF;
+  --card: #242424;
+  --card-foreground: #FFFFFF;
+  --popover: #242424;
+  --popover-foreground: #FFFFFF;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #E0E0E0;
+  --muted: #3a3a3a;
+  --muted-foreground: #A0A0A0;
   --destructive: #FF4D4D;
   --destructive-foreground: #FFFFFF;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.08);
-  --ring: #FF8C00;
-  --sidebar: rgba(255, 255, 255, 0.05);
-  --sidebar-foreground: #E8EAED;
-  --sidebar-accent: #FF8C00;
+  --border: #3a3a3a;
+  --input: #2a2a2a;
+  --ring: #FF6B35;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-accent: #FF6B35;
   --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #FF8C00;
+  --sidebar-border: #3a3a3a;
+  --sidebar-ring: #FF6B35;
+}
+
+.dark {
+  /* Dark Mode - Cinza claro com tons suaves */
+  --primary: #4A90E2;
+  --primary-foreground: #FFFFFF;
+  --accent: #50C878;
+  --accent-foreground: #FFFFFF;
+  --sidebar-primary: #4A90E2;
+  --sidebar-primary-foreground: #FFFFFF;
+  --background: #F5F5F5;
+  --foreground: #1a1a1a;
+  --card: #FFFFFF;
+  --card-foreground: #1a1a1a;
+  --popover: #FFFFFF;
+  --popover-foreground: #1a1a1a;
+  --secondary: #E8E8E8;
+  --secondary-foreground: #4a4a4a;
+  --muted: #D0D0D0;
+  --muted-foreground: #6a6a6a;
+  --destructive: #E74C3C;
+  --destructive-foreground: #FFFFFF;
+  --border: #D0D0D0;
+  --input: #E8E8E8;
+  --ring: #4A90E2;
+  --sidebar: #F5F5F5;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-accent: #4A90E2;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #D0D0D0;
+  --sidebar-ring: #4A90E2;
 }
 
 @layer base {
@@ -85,7 +116,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -98,26 +128,12 @@
   input[type="radio"]:not(:disabled) {
     @apply cursor-pointer;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-  }
-  
-  h1 {
-    @apply text-4xl md:text-5xl lg:text-6xl;
-  }
-  
-  h2 {
-    @apply text-3xl md:text-4xl;
-  }
-  
-  h3 {
-    @apply text-2xl md:text-3xl;
-  }
 }
 
 @layer components {
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   */
   .container {
     width: 100%;
     margin-left: auto;
@@ -129,6 +145,43 @@
   .flex {
     min-height: 0;
     min-width: 0;
+  }
+
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border rounded-xl transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:bg-card/90 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/20;
+  }
+
+  /* Premium Input */
+  .premium-input {
+    @apply bg-transparent border-b-2 border-border focus:border-primary focus:outline-none transition-colors;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-accent text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:shadow-lg hover:shadow-primary/50 transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary/10 transition-all duration-300;
+  }
+
+  .btn-accent {
+    @apply bg-gradient-to-r from-accent to-primary text-accent-foreground px-6 py-3 rounded-lg font-semibold hover:shadow-lg hover:shadow-accent/50 transition-all duration-300;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+  }
+
+  /* Animations */
+  .fade-in-up {
+    @apply animate-in fade-in slide-in-from-bottom-4 duration-500;
   }
 
   @media (min-width: 640px) {
@@ -144,82 +197,5 @@
       padding-right: 2rem;
       max-width: 1280px;
     }
-  }
-  
-  /* MangoTech Modern Components */
-  .btn-primary {
-    @apply px-6 py-3 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-primary/50;
-  }
-  
-  .btn-primary:hover {
-    transform: translateY(-2px);
-  }
-  
-  .btn-secondary {
-    @apply px-6 py-3 border-2 border-primary text-primary rounded-xl font-semibold transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
-  }
-  
-  .btn-accent {
-    @apply px-6 py-3 bg-gradient-to-r from-accent to-primary text-accent-foreground rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-accent/50;
-  }
-  
-  .btn-accent:hover {
-    transform: translateY(-2px);
-  }
-  
-  /* Glassmorphism Card */
-  .glass-card {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 1rem;
-  }
-  
-  .glass-card:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 140, 0, 0.3);
-    box-shadow: 0 8px 32px rgba(255, 140, 0, 0.1);
-  }
-  
-  .card-hover {
-    @apply transition-all duration-300;
-  }
-  
-  .card-hover:hover {
-    transform: scale(1.05);
-  }
-  
-  /* Fade-in Up Animation */
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  .fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
-  }
-  
-  /* Premium Form Input */
-  .premium-input {
-    @apply bg-transparent border-b-2 border-muted text-foreground placeholder-muted-foreground transition-all duration-300;
-  }
-  
-  .premium-input:focus {
-    @apply outline-none border-b-primary;
-    box-shadow: 0 2px 0 rgba(255, 140, 0, 0.5);
-  }
-  
-  /* Gradient Text */
-  .gradient-text {
-    background: linear-gradient(135deg, #FF8C00 0%, #FF4D4D 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
   }
 }
