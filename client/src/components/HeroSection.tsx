@@ -14,7 +14,7 @@ export default function HeroSection() {
   const [, navigate] = useLocation();
 
   const handleWhatsApp = () => {
-    const whatsappNumber = '5521994467021';
+    const whatsappNumber = '5511999999999';
     const whatsappMessage = 'Olá! Gostaria de solicitar uma consultoria com a MangoTech.';
     const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
     window.open(whatsappLink, '_blank');
