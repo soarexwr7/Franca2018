@@ -71,7 +71,7 @@ export default function BudgetCalculator() {
     try {
       const templateParams = {
         user_email: email,
-        name: name,
+        user_name: name,
         company: company,
         email: email,
         whatsapp: whatsapp,
