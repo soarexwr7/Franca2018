@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Mail } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 /**
@@ -43,8 +43,18 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Right Side - Theme Toggle and Mobile Menu */}
+        {/* Right Side - Email, Theme Toggle, Mobile Menu */}
         <div className="flex items-center gap-4">
+          {/* Email */}
+          <a
+            href="mailto:mangotechcontact@gmail.com"
+            className="hidden sm:flex items-center gap-2 text-foreground hover:text-primary transition-colors"
+            title="Enviar email"
+          >
+            <Mail size={20} />
+            <span className="text-sm font-medium hidden lg:inline">mangotechcontact@gmail.com</span>
+          </a>
+
           {/* Theme Toggle */}
           <ThemeToggle />
 
@@ -72,6 +82,13 @@ export default function Header() {
                 {item.label}
               </a>
             ))}
+            <a
+              href="mailto:mangotechcontact@gmail.com"
+              className="flex items-center gap-2 text-foreground hover:text-primary transition-colors font-medium py-2"
+            >
+              <Mail size={18} />
+              mangotechcontact@gmail.com
+            </a>
           </div>
         </nav>
       )}

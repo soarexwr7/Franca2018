@@ -44,7 +44,7 @@ export default function CasesSection() {
   const [, navigate] = useLocation();
 
   return (
-    <section id="cases" className="py-20 section-orange">
+    <section id="cases" className="py-20 bg-background">
       <div className="container">
         {/* Section Header */}
         <div className="text-center mb-16">
