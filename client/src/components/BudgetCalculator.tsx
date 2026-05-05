@@ -70,32 +70,33 @@ export default function BudgetCalculator() {
 
     try {
       const templateParams = {
-        to_email: import.meta.env.VITE_EMAILJS_TO_EMAIL || 'mangotechcontact@gmail.com',
-        name,
-        company,
-        email,
-        whatsapp,
-        serviceType: serviceLabel,
+        user_email: email,
+        name: name,
+        company: company,
+        email: email,
+        whatsapp: whatsapp,
+        service_type: serviceLabel,
         complexity: complexityLabel,
         urgency: urgencyLabel,
-        totalPrice: `R$ ${totalPrice.toLocaleString('pt-BR')}`,
-        totalDays,
+        total_price: `R$ ${totalPrice.toLocaleString('pt-BR')}`,
+        total_days: totalDays,
       };
 
-      await emailjs.send(
+      const response = await emailjs.send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID || '',
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '',
         templateParams
       );
 
+      console.log('Email enviado com sucesso:', response);
       toast.success('Orçamento enviado com sucesso! Entraremos em contato em breve.');
       setName('');
       setCompany('');
       setEmail('');
       setWhatsapp('');
-    } catch (error) {
+    } catch (error: any) {
       console.error('Erro ao enviar email:', error);
-      toast.error('Erro ao enviar orçamento. Tente novamente.');
+      toast.error(`Erro ao enviar orçamento: ${error?.text || error?.message || 'Tente novamente'}`);
     } finally {
       setIsLoading(false);
     }
