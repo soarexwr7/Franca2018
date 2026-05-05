@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Facebook, Instagram } from 'lucide-react';
+import { Mail, Phone, MapPin, Facebook, Instagram, Twitter } from 'lucide-react';
 
 /**
  * Footer - MangoTech
@@ -56,7 +56,7 @@ export default function Footer() {
                 className="flex items-center gap-2 text-foreground/70 hover:text-primary transition-colors"
               >
                 <Mail size={16} />
-                <span>E-mail</span>
+                <span>mangotechcontact@gmail.com</span>
               </a>
               <div className="flex items-start gap-2">
                 <MapPin size={16} className="mt-0.5 flex-shrink-0" />
@@ -88,6 +88,14 @@ export default function Footer() {
                 className="w-10 h-10 glass-card flex items-center justify-center hover:border-primary transition-all"
               >
                 <Facebook size={20} className="text-primary" />
+              </a>
+              <a
+                href="https://x.com/Mangotech1043"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 glass-card flex items-center justify-center hover:border-primary transition-all"
+              >
+                <Twitter size={20} className="text-primary" />
               </a>
             </div>
           </div>
