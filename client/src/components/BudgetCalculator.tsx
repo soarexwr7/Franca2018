@@ -149,19 +149,19 @@ export default function BudgetCalculator() {
             {/* Complexity */}
             <div className="space-y-4">
               <label className="text-lg font-semibold text-foreground">Complexidade</label>
-              <div className="space-y-2">
+              <div className="grid grid-cols-2 gap-3">
                 {complexities.map((c) => (
-                  <label key={c.value} className="flex items-center gap-3 p-3 rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
-                    <input
-                      type="radio"
-                      name="complexity"
-                      value={c.value}
-                      checked={complexity === c.value}
-                      onChange={(e) => setComplexity(e.target.value)}
-                      className="w-4 h-4"
-                    />
-                    <span className="font-medium">{c.label}</span>
-                  </label>
+                  <button
+                    key={c.value}
+                    onClick={() => setComplexity(c.value)}
+                    className={`p-4 rounded-lg border-2 transition-all duration-300 text-center ${
+                      complexity === c.value
+                        ? 'border-primary bg-primary/10'
+                        : 'border-border hover:border-primary/50'
+                    }`}
+                  >
+                    <div className="font-medium text-sm">{c.label}</div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -169,19 +169,19 @@ export default function BudgetCalculator() {
             {/* Urgency */}
             <div className="space-y-4">
               <label className="text-lg font-semibold text-foreground">Urgência</label>
-              <div className="space-y-2">
+              <div className="grid grid-cols-2 gap-3">
                 {urgencies.map((u) => (
-                  <label key={u.value} className="flex items-center gap-3 p-3 rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
-                    <input
-                      type="radio"
-                      name="urgency"
-                      value={u.value}
-                      checked={urgency === u.value}
-                      onChange={(e) => setUrgency(e.target.value)}
-                      className="w-4 h-4"
-                    />
-                    <span className="font-medium">{u.label}</span>
-                  </label>
+                  <button
+                    key={u.value}
+                    onClick={() => setUrgency(u.value)}
+                    className={`p-4 rounded-lg border-2 transition-all duration-300 text-center ${
+                      urgency === u.value
+                        ? 'border-primary bg-primary/10'
+                        : 'border-border hover:border-primary/50'
+                    }`}
+                  >
+                    <div className="font-medium text-sm">{u.label}</div>
+                  </button>
                 ))}
               </div>
             </div>
