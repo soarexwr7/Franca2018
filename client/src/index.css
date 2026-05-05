@@ -194,7 +194,11 @@
   
   /* MangoTech Custom Components */
   .btn-primary {
-    @apply px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300 hover:shadow-lg;
+    @apply px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold transition-all duration-300 hover:shadow-lg;
+  }
+  
+  .btn-primary:hover {
+    opacity: 0.9;
   }
   
   .btn-secondary {
@@ -202,7 +206,11 @@
   }
   
   .btn-accent {
-    @apply px-6 py-3 bg-accent text-accent-foreground rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300 hover:shadow-lg;
+    @apply px-6 py-3 bg-accent text-accent-foreground rounded-lg font-semibold transition-all duration-300 hover:shadow-lg;
+  }
+  
+  .btn-accent:hover {
+    opacity: 0.9;
   }
   
   .section-divider {
@@ -210,6 +218,10 @@
   }
   
   .card-hover {
-    @apply transition-all duration-300 hover:shadow-xl hover:scale-105;
+    @apply transition-all duration-300 hover:shadow-xl;
+  }
+  
+  .card-hover:hover {
+    transform: scale(1.05);
   }
 }

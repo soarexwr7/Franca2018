@@ -158,7 +158,7 @@ export default function MangoAIChatbot() {
               <button
                 type="submit"
                 disabled={isLoading || !inputValue.trim()}
-                className="bg-accent text-white p-2 rounded-lg hover:bg-opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-accent text-white p-2 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90"
               >
                 <Send size={18} />
               </button>
