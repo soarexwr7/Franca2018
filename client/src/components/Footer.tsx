@@ -77,25 +77,25 @@ export default function Footer() {
                 href="https://www.instagram.com/mangotech_ofc"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 glass-card flex items-center justify-center hover:border-primary transition-all"
+                className="w-14 h-14 glass-card flex items-center justify-center hover:border-primary transition-all hover:scale-110"
               >
-                <Instagram size={20} className="text-primary" />
+                <Instagram size={28} className="text-primary" />
               </a>
               <a
                 href="https://www.facebook.com/share/1E3nG6KWua/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 glass-card flex items-center justify-center hover:border-primary transition-all"
+                className="w-14 h-14 glass-card flex items-center justify-center hover:border-primary transition-all hover:scale-110"
               >
-                <Facebook size={20} className="text-primary" />
+                <Facebook size={28} className="text-primary" />
               </a>
               <a
                 href="https://x.com/Mangotech1043"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 glass-card flex items-center justify-center hover:border-primary transition-all"
+                className="w-14 h-14 glass-card flex items-center justify-center hover:border-primary transition-all hover:scale-110"
               >
-                <Twitter size={20} className="text-primary" />
+                <Twitter size={28} className="text-primary" />
               </a>
             </div>
           </div>
