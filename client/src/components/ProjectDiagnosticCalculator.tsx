@@ -316,25 +316,6 @@ export default function ProjectDiagnosticCalculator() {
             </div>
           </div>
 
-          {/* Estimates */}
-          <div className="grid grid-cols-2 gap-4 mb-6">
-            {/* Value Range */}
-            <div className="bg-white/60 dark:bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/40">
-              <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Faixa de Investimento</p>
-              <p className="text-lg font-bold text-orange-600 dark:text-orange-400">
-                R$ {(estimate.minValue / 1000).toFixed(1)}k - R$ {(estimate.maxValue / 1000).toFixed(1)}k
-              </p>
-            </div>
-
-            {/* Timeline Range */}
-            <div className="bg-white/60 dark:bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/40">
-              <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Prazo Estimado</p>
-              <p className="text-lg font-bold text-blue-600 dark:text-blue-400">
-                {estimate.minDays} - {estimate.maxDays} dias
-              </p>
-            </div>
-          </div>
-
           {/* Warning */}
           <div className="bg-yellow-50 dark:bg-yellow-500/10 border border-yellow-200 dark:border-yellow-500/30 rounded-xl p-4 mb-6 flex gap-3">
             <AlertCircle size={20} className="text-yellow-600 dark:text-yellow-500 flex-shrink-0 mt-0.5" />
@@ -362,41 +343,15 @@ export default function ProjectDiagnosticCalculator() {
             <p className="text-center text-sm text-gray-600 dark:text-gray-400">
               Quer uma estimativa mais precisa? Entre em contato com nossa equipe especializada!
             </p>
-            <button
-              onClick={async () => {
-                setIsSendingEmail(true);
-                try {
-                  await emailjs.send(
-                    import.meta.env.VITE_EMAILJS_SERVICE_ID || '',
-                    import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '',
-                    {
-                      user_email: data.clientEmail,
-                      user_name: data.clientName,
-                      client_company: data.clientCompany,
-                      client_whatsapp: data.clientPhone,
-                      service_type: data.projectType,
-                      complexity: estimate?.complexity,
-                      urgency: data.timeline,
-                      total_price: `R$ ${(estimate?.minValue || 0) / 1000}k - R$ ${(estimate?.maxValue || 0) / 1000}k`,
-                      total_days: `${estimate?.minDays} - ${estimate?.maxDays} dias`,
-                    }
-                  );
-                  toast.success('Diagnóstico enviado! Entraremos em contato em breve.');
-                  setTimeout(() => {
-                    window.location.href = 'https://wa.me/5521994467021?text=Olá, realizei o diagnóstico de projeto no site e gostaria de uma estimativa mais precisa.';
-                  }, 1000);
-                } catch (error) {
-                  toast.error('Erro ao enviar diagnóstico. Tente novamente.');
-                } finally {
-                  setIsSendingEmail(false);
-                }
-              }}
-              disabled={isSendingEmail}
-              className="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 disabled:from-gray-400 disabled:to-gray-400 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 flex items-center justify-center gap-2 disabled:cursor-not-allowed"
+            <a
+              href="https://wa.me/5521994467021?text=Olá, realizei o diagnóstico de projeto no site e gostaria de uma estimativa mais precisa."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 flex items-center justify-center gap-2 block"
             >
               <Send size={18} />
-              {isSendingEmail ? 'Enviando...' : 'Conversar com Especialista'}
-            </button>
+              Conversar com Especialista
+            </a>
             <button
               onClick={() => {
                 setStep(0);
