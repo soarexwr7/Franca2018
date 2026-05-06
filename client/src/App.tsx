@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import CaseDetail from "./pages/CaseDetail";
 import WhatsAppButton from "./components/WhatsAppButton";
+import MangoAIChatbot from "./components/MangoAIChatbot";
 
 
 function Router() {
@@ -37,6 +38,7 @@ function App() {
           <Toaster />
           <Router />
           <WhatsAppButton />
+          <MangoAIChatbot />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
