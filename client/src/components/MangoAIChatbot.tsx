@@ -238,7 +238,7 @@ export default function MangoAIChatbot() {
       {/* Chat Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-24 right-6 z-50 w-14 h-14 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-full shadow-lg shadow-orange-500/50 hover:shadow-xl hover:scale-110 transition-all duration-300 flex items-center justify-center"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-full shadow-lg shadow-orange-500/50 hover:shadow-xl hover:scale-110 transition-all duration-300 flex items-center justify-center"
         aria-label="Open chat"
       >
         {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
