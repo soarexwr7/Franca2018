@@ -3,8 +3,8 @@ import { Send, X, MessageCircle } from 'lucide-react';
 
 /**
  * MangoAI Chatbot - MangoTech
- * Assistente IA inteligente com comportamento natural e educado
- * Design: Glassmorphism com gradiente laranja/vermelho
+ * Assistente IA inteligente com design glassmorphism moderno
+ * Design: Vidro translúcido com efeitos blur e gradientes elegantes
  */
 
 interface Message {
@@ -235,38 +235,39 @@ export default function MangoAIChatbot() {
 
   return (
     <>
-      {/* Chat Button */}
+      {/* Chat Button - Glassmorphism Style */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-full shadow-lg shadow-orange-500/50 hover:shadow-xl hover:scale-110 transition-all duration-300 flex items-center justify-center"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-full shadow-2xl shadow-orange-500/40 hover:shadow-2xl hover:shadow-orange-500/60 hover:scale-110 transition-all duration-300 flex items-center justify-center backdrop-blur-xl border border-orange-400/30"
         aria-label="Open chat"
       >
         {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
       </button>
 
-      {/* Chat Window */}
+      {/* Chat Window - Glassmorphism Design */}
       {isOpen && (
-        <div className="fixed bottom-24 right-4 z-40 w-full sm:w-72 md:w-80 max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300 h-64 sm:h-72 md:h-80">
-          {/* Header */}
-          <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-4 flex items-center justify-between">
+        <div className="fixed bottom-24 right-4 z-40 w-full sm:w-72 md:w-80 max-w-[calc(100vw-2rem)] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300 h-64 sm:h-72 md:h-80 backdrop-blur-2xl bg-white/10 dark:bg-slate-900/20 border border-white/20 dark:border-white/10">
+        
+          {/* Header - Gradient Glass */}
+          <div className="bg-gradient-to-r from-orange-500/90 to-red-500/90 backdrop-blur-xl text-white p-4 flex items-center justify-between border-b border-white/20">
             <div>
               <h3 className="font-bold text-lg">{mangoAI.nome}</h3>
               <p className="text-sm text-orange-100">Sempre pronta para ajudar 🥭</p>
             </div>
           </div>
 
-          {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50 dark:bg-slate-800">
+          {/* Messages - Glass Container */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gradient-to-b from-white/5 to-transparent dark:from-slate-900/10 dark:to-transparent">
             {messages.map((message) => (
               <div
                 key={message.id}
-                className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'} animate-in fade-in slide-in-from-bottom-2 duration-300`}
               >
                 <div
-                  className={`max-w-xs px-4 py-2 rounded-lg ${
+                  className={`max-w-xs px-4 py-2 rounded-2xl backdrop-blur-md ${
                     message.sender === 'user'
-                      ? 'bg-orange-500 text-white rounded-br-none'
-                      : 'bg-gray-200 dark:bg-slate-700 text-gray-900 dark:text-white rounded-bl-none'
+                      ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-br-none shadow-lg shadow-orange-500/30 border border-orange-400/30'
+                      : 'bg-white/20 dark:bg-white/10 text-gray-900 dark:text-white rounded-bl-none shadow-lg shadow-black/10 border border-white/30 dark:border-white/10'
                   }`}
                 >
                   <p className="text-sm leading-relaxed">{message.text}</p>
@@ -275,11 +276,11 @@ export default function MangoAIChatbot() {
             ))}
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-gray-200 dark:bg-slate-700 px-4 py-2 rounded-lg rounded-bl-none">
+                <div className="bg-white/20 dark:bg-white/10 px-4 py-2 rounded-2xl rounded-bl-none shadow-lg border border-white/30 dark:border-white/10 backdrop-blur-md">
                   <div className="flex gap-1">
-                    <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" />
-                    <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce delay-100" />
-                    <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce delay-200" />
+                    <div className="w-2 h-2 bg-orange-500 rounded-full animate-bounce" />
+                    <div className="w-2 h-2 bg-orange-500 rounded-full animate-bounce delay-100" />
+                    <div className="w-2 h-2 bg-orange-500 rounded-full animate-bounce delay-200" />
                   </div>
                 </div>
               </div>
@@ -287,20 +288,20 @@ export default function MangoAIChatbot() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input */}
-          <form onSubmit={handleSendMessage} className="border-t border-gray-200 dark:border-slate-700 p-4 bg-white dark:bg-slate-900">
+          {/* Input - Glass Style */}
+          <form onSubmit={handleSendMessage} className="border-t border-white/20 p-4 bg-white/5 dark:bg-slate-900/10 backdrop-blur-xl">
             <div className="flex gap-2">
               <input
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Digite sua mensagem..."
-                className="flex-1 px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 dark:bg-slate-800 dark:text-white text-sm"
+                className="flex-1 px-4 py-2 bg-white/30 dark:bg-white/10 border border-white/30 dark:border-white/20 rounded-full focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent dark:text-white text-gray-900 placeholder-gray-600 dark:placeholder-gray-400 text-sm backdrop-blur-md transition-all"
               />
               <button
                 type="submit"
                 disabled={isLoading || !inputValue.trim()}
-                className="bg-orange-500 hover:bg-orange-600 disabled:bg-gray-300 text-white p-2 rounded-lg transition-colors"
+                className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 disabled:from-gray-400 disabled:to-gray-400 text-white p-2 rounded-full transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 disabled:shadow-none backdrop-blur-md border border-orange-400/30"
               >
                 <Send size={18} />
               </button>
