@@ -246,7 +246,7 @@ export default function MangoAIChatbot() {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-40 right-8 z-40 w-96 max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300 h-96 md:h-[500px]">
+        <div className="fixed bottom-32 right-4 z-40 w-full sm:w-80 md:w-96 max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300 h-80 sm:h-96 md:h-[500px]">
           {/* Header */}
           <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-4 flex items-center justify-between">
             <div>
