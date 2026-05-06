@@ -40,8 +40,8 @@ export default function HeroSection() {
         <div className="container relative z-10 text-center">
           <div className="max-w-4xl mx-auto space-y-8 fade-in-up">
             {/* Brand Name */}
-            <div className="flex justify-center px-4">
-              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-7xl font-bold gradient-text whitespace-normal break-words text-center">
+            <div className="flex justify-center w-full px-2 sm:px-4">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-6xl font-bold gradient-text text-center leading-tight max-w-full">
                 Mango Tech
               </h1>
             </div>
