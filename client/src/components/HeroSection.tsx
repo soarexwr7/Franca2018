@@ -41,7 +41,7 @@ export default function HeroSection() {
           <div className="max-w-4xl mx-auto space-y-8 fade-in-up">
             {/* Brand Name with Shine Effect */}
             <div className="flex justify-center">
-              <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold gradient-text shine-effect whitespace-nowrap">
+              <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold gradient-text whitespace-nowrap">
                 Mango Tech
               </h1>
             </div>
