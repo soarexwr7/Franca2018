@@ -1,7 +1,7 @@
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import ServicesGrid from '@/components/ServicesGrid';
-import ProjectDiagnosticCalculator from '@/components/ProjectDiagnosticCalculator';
+import ContactForm from '@/components/ContactForm';
 import TechStack from '@/components/TechStack';
 import CasesSection from '@/components/CasesSection';
 import MangoAIChatbot from '@/components/MangoAIChatbot';
@@ -27,14 +27,14 @@ export default function Home() {
         {/* Services Grid */}
         <ServicesGrid />
 
-        {/* Project Diagnostic Calculator */}
+        {/* Contact Section */}
         <section className="py-20 px-4 bg-section-light">
           <div className="container">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-foreground mb-4">Diagnóstico de Projeto</h2>
-              <p className="text-lg text-foreground/70">Descubra a faixa de investimento e prazo para seu projeto</p>
+              <h2 className="text-4xl font-bold text-foreground mb-4">Tem um projeto em mente?</h2>
+              <p className="text-lg text-foreground/70">Entre em contato com nossa equipe via email!</p>
             </div>
-            <ProjectDiagnosticCalculator />
+            <ContactForm />
           </div>
         </section>
 
